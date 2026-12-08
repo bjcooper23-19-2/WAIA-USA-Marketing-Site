@@ -50,7 +50,7 @@ test("Insights regeneration is byte-for-byte repeatable and retains metadata", a
       assert.equal(data["@context"], "https://schema.org");
       if (relative === "insights/index.html") {
         assert.match(html, /rel="canonical" href="https:\/\/waiausa.com\/insights\/"/);
-        assert.equal(data.hasPart.length, 8);
+        assert.equal(data.hasPart.length, 9);
         assert.match(html, /href="\/insights\/ai-adoption-is-rising-is-it-working\/"/);
       } else {
         assert.match(html, /rel="canonical" href="https:\/\/waiausa.com\/insights\//);
@@ -58,7 +58,7 @@ test("Insights regeneration is byte-for-byte repeatable and retains metadata", a
         assert.equal(data["@type"], "Article");
       }
     }
-    assert.equal(first.size, 9);
+    assert.equal(first.size, 10);
     run();
     for (const [relative, html] of first) {
       assert.equal(await readFile(path.join(temporary, relative), "utf8"), html, `${relative} changed on a second run`);
@@ -71,7 +71,7 @@ test("Insights regeneration is byte-for-byte repeatable and retains metadata", a
 test("Pages output contains only supported US routes and working local links", async () => {
   build();
   const files = await htmlFiles(dist);
-  assert.equal(files.length, 35);
+  assert.equal(files.length, 36);
   assert.equal(await readFile(path.join(dist, "CNAME"), "utf8").then(() => true, () => false), false);
   assert.equal(await readFile(path.join(dist, "workplace-ai-visibility-check/index.html"), "utf8").then(() => true, () => false), true);
   assert.equal(await readFile(path.join(dist, "insights/ai-adoption-vs-ai-effectiveness/index.html"), "utf8").then(() => true, () => false), true);
@@ -81,7 +81,7 @@ test("Pages output contains only supported US routes and working local links", a
   }
   const sitemap = await readFile(path.join(dist, "sitemap.xml"), "utf8");
   assert.doesNotMatch(sitemap, /waia.co.uk|\/workplace-ai-visibility-check\/(?:start|access|check|results)\//);
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 24);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 25);
   assert.match(await readFile(path.join(dist, "robots.txt"), "utf8"), /https:\/\/waiausa.com\/sitemap.xml/);
   assert.match(await readFile(path.join(dist, "_redirects"), "utf8"), /\/workplace-ai-visibility-check\/check\/ https:\/\/waia.co.uk\/workplace-ai-visibility-check\/check\/ 302/);
   for (const file of files) {
