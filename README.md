@@ -2,7 +2,7 @@
 
 This repository prepares the American English marketing site for `https://waiausa.com/`. It follows the approved UK site at `https://waia.co.uk/` while keeping the US domain, enquiry attribution, optional analytics property and legal context separate. Nineteen Point Two Ltd remains the UK operator. The application sign-in remains `https://app.waia.co.uk/login`.
 
-The November 2026 parity implementation uses UK `main` commit `2bb9a24396f2c8ae9c0736783328d715bd3813c7` and US base commit `0c6668d74c3c4d1ff32a491a4be627e790bbd935`. See [the parity record](docs/uk-us-parity-2026-11.md) for route inventory, deliberate regional differences, visual evidence and remaining release checks. The [foundation record](docs/us-site-foundation.md) and [original launch review](docs/us-launch.md) remain historical context.
+The [December 2026 sync](docs/uk-us-sync-2026-12.md) uses UK `main` `60ec5eccd5c425558c875d5909ca7fc8241f833b`; the [synchronization manifest](docs/synchronization-manifest.md) records shared, localized and protected files. The previous November 2026 parity implementation used UK `main` commit `2bb9a24396f2c8ae9c0736783328d715bd3813c7` and US base commit `0c6668d74c3c4d1ff32a491a4be627e790bbd935`. See [the parity record](docs/uk-us-parity-2026-11.md) for route inventory, deliberate regional differences, visual evidence and remaining release checks. The [foundation record](docs/us-site-foundation.md) and [original launch review](docs/us-launch.md) remain historical context.
 
 WAIA helps managers see where AI is used in recurring work, what changed across a workflow and which claims about value the evidence supports. The Open Wayfinder brand assets remain in `brand/`. This site does not claim US data residency, a US legal entity, US regulatory certification, customer outcomes or a USD price.
 
@@ -32,7 +32,7 @@ The Insights generator reads the Markdown source and writes the index and eight 
 
 ## Visibility Check
 
-US visitors can request the existing Workplace AI Visibility Check from the localized landing and start pages. The dedicated Tally form and Apps Script still produce UK access links. Redemption, the seven-question assessment and results run on `waia.co.uk` under the existing UK Worker, token expiry and single-use rules. US `/check/` and `/results/` routes redirect there. A noindex US `/access/` bridge forwards a well-formed token to the UK access page without contacting a US API. No US Worker, database, Apps Script or secret is added. A real request, reviewed email and completed assessment remain an owner-operated live test; the repository does not submit production forms or redeem a live token.
+US visitors enter through a localized ten-question landing page and the shared Tally request form. Eligible requests receive an automatic UK-hosted access link. The assessment, private result and optional findings-sharing or contact actions run on `waia.co.uk` under the UK Worker and Apps Script. US `/check/` and `/results/` routes redirect there. A noindex US `/access/` bridge forwards a well-formed token without contacting a US API. No US Worker, database, Apps Script or secret is deployed by this repository. Read the [current US service boundary](docs/visibility-check.md). A controlled live request and full service journey remain owner-operated checks.
 
 ## Enquiries and analytics
 

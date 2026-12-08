@@ -1,0 +1,13 @@
+# UK–US marketing synchronization manifest
+
+Source: `bjcooper23-19-2/WAIA-Marketing-Site` `main`. Target: this repository's `main`. Current reviewed source SHA: `60ec5eccd5c425558c875d5909ca7fc8241f833b` (8 December 2026). Previous sync: UK `2bb9a24396f2c8ae9c0736783328d715bd3813c7`, US PR #9.
+
+| Class | Paths | Update rule |
+| --- | --- | --- |
+| Shared | `assets/css/` layout styles, `assets/product-screenshots/`, `assets/brand/`, `brand/` | Transfer approved visual changes and check references, responsive crops and alt text. Keep canonical Open Wayfinder assets. |
+| Localized | `index.html`, `how-it-works/`, `who-its-for/`, `pricing/`, `see-waia/`, `insights/`, `workplace-ai-visibility-check/index.html`, `data-privacy/` | Reconcile UK buyer message and presentation while retaining American English, US links, US enquiry attribution, US pricing position and regional metadata. Generate articles from `src/content/insights/`. |
+| Protected | `privacy/`, `cookies/`, `terms/`, `website-terms/`, `data-processing-agreement/`, `security/`, `subprocessors/`, `ai-use-statement/` | Review each UK legal or privacy change against US operator and cross-border wording. Never imply a US entity, residency, certification or USD price. Owner review before publication. |
+| Protected | `workplace-ai-visibility-check/start/`, `access/`, `check/`, `results/`, `go/visibility-check/`, `assets/js/visibility-check*`, `automation/visibility-check-access/`, `cloudflare/visibility-check-redemption/` | US publishes the landing, Tally handoff and noindex access bridge; check and results redirect to `waia.co.uk`. The UK repository owns the live assessment, Worker, Apps Script, action and retention controls. The excluded source copies here are historical reference, not a US deployable service. Do not copy UK secrets or activate a US endpoint. |
+| Protected regional configuration | `scripts/build-site.mjs`, `assets/js/analytics.js`, `assets/js/source-attribution.js`, `assets/js/tally-handoff.js`, `go/see-waia/`, `robots.txt`, `sitemap.xml` | Preserve `waiausa.com` URLs, `en-US`, US-only optional analytics token, `us_*` enquiry values, explicit `dist/` publishing boundary and UK service redirects. |
+
+The UK design update of December 2026 adds responsive product screenshots and removes visible captions. The shared check now has ten questions, automatic eligible access email, and optional sharing/contact after a private result. US request copy and notices reflect that journey, but the service remains on `waia.co.uk`. The shared Tally Visibility Check form does not expose a documented US source field. US aggregate page paths distinguish entry traffic; individual request origin requires a separately approved form/backend change if needed.
