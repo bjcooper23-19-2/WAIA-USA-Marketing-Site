@@ -280,7 +280,10 @@ test("US Insight CTA enters the existing UK-hosted Visibility Check journey", ()
     /class="insight-tool-cta"[\s\S]*href="\/workplace-ai-visibility-check\/"/,
   );
   assert.match(landing, /Request access/);
-  assert.match(start, /Access is not immediate/);
+  assert.match(start, /http-equiv="refresh" content="0; url=https:\/\/tally\.so\/r\/GxPbRz"/);
+  assert.match(start, /UK-hosted check on waia\.co\.uk/);
+  assert.match(landing, /ten questions/i);
+  assert.match(landing, /href="https:\/\/tally\.so\/r\/GxPbRz"/);
   assert.doesNotMatch(start, /href="\/workplace-ai-visibility-check\/check\/"/);
   assert.match(access, /name="robots" content="noindex, nofollow"/);
   assert.match(access, /Continue to the Visibility Check/);
