@@ -21,14 +21,14 @@ Open `http://127.0.0.1:4173/`. Cloudflare Pages runs `node scripts/build-site.mj
 ## Public routes
 
 - `/`, `/how-it-works/`, `/who-its-for/`, `/pricing/`, `/see-waia/`
-- `/insights/` and the eight generated article routes in `src/content/insights/`
+- `/insights/` and the nine generated article routes in `src/content/insights/`
 - `/workplace-ai-visibility-check/` and `/workplace-ai-visibility-check/start/`
 - `/data-privacy/`, `/terms/`, `/ai-use-statement/`
 - `/privacy/`, `/cookies/`, `/website-terms/`, `/data-processing-agreement/`, `/security/`, `/subprocessors/`
 - `/analytics-preferences/`, the five `/go/see-waia/{ap,gm,19,li,direct}/` handoffs, `/go/visibility-check/` and `/go/content/2026-10-evidence-value/`
 - `/404.html`, `/robots.txt`, `/sitemap.xml`
 
-The Insights generator reads the Markdown source and writes the index and eight article files in `insights/`. The build runs the generator. Tests compare regenerated output byte for byte with the committed files. US articles have US self-canonicals, UK regional alternates and US structured-data URLs. Their editorial claims and examples remain those of the approved UK source; only regional spelling and URLs change.
+The Insights generator reads the Markdown source and writes the index and nine article files in `insights/`. The build runs the generator. Tests compare regenerated output byte for byte with the committed files. US articles have US self-canonicals, UK regional alternates and US structured-data URLs. Their editorial claims and examples remain those of the approved UK source; regional spelling and URLs usually change. The December 2026 AI savings article deliberately retains its approved UK English on both sites.
 
 ## Visibility Check
 
