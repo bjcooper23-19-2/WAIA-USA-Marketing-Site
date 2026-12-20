@@ -269,6 +269,11 @@ const cloudflareBeacon = `
 const jsonLdScript = (data) =>
   `<script type="application/ld+json">${JSON.stringify(data).replaceAll("<", "\\u003c")}</script>`;
 
+const socialImage = (url) => {
+  const slug = new URL(url).pathname.split("/")[2] || "insights";
+  return `${siteUrl}/assets/social/${slug}.png`;
+};
+
 const documentShell = ({
   title,
   description,
@@ -301,7 +306,13 @@ const documentShell = ({
     <meta property="og:site_name" content="WAIA" />
     ${publishedDate ? `<meta property="article:published_time" content="${publishedDate}" />` : ""}
     ${author ? `<meta name="author" content="${escapeHtml(author)}" />
-    ` : ""}<meta name="twitter:card" content="summary" />
+    ` : ""}<meta property="og:image" content="${socialImage(canonical)}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${escapeHtml(ogTitle)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="${socialImage(canonical)}" />
+    <meta name="twitter:image:alt" content="${escapeHtml(ogTitle)}" />
     <meta name="twitter:title" content="${escapeHtml(ogTitle)}" />
     <meta name="twitter:description" content="${escapeHtml(ogDescription)}" />
     ${faviconLinks}
@@ -384,16 +395,16 @@ const renderIndex = (articles) => {
     .join("\n");
 
   return documentShell({
-    title: "WAIA Insights | Workplace AI Evidence and Value Thinking",
+    title: "Workplace AI Costs, Time Savings and Results | WAIA Insights",
     description:
-      "Practical WAIA thinking on workplace AI evidence, AI adoption value, workflow visibility and management decisions.",
+      "Explore how to measure time saved with AI, spot the cost of rework and find out whether greater AI use is improving results.",
     canonical: `${siteUrl}/insights/`,
     structuredData: {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       name: "WAIA Insights",
       description:
-        "Practical thinking on workplace AI evidence, AI adoption value, workflow visibility and management decisions.",
+        "Explore how to measure time saved with AI, spot the cost of rework and find out whether greater AI use is improving results.",
       url: `${siteUrl}/insights/`,
       publisher: {
         "@type": "Organization",
@@ -404,6 +415,8 @@ const renderIndex = (articles) => {
       hasPart: articles.map((article) => ({
         "@type": "Article",
         headline: article.title,
+        image: socialImage(article.url),
+        inLanguage: "en-US",
         articleSection: article.category,
         url: article.url,
         datePublished: article.date,
@@ -473,6 +486,8 @@ const renderArticle = (article) =>
       "@context": "https://schema.org",
       "@type": "Article",
       headline: article.title,
+      image: socialImage(article.url),
+      inLanguage: "en-US",
       description: article.metaDescription || article.excerpt,
       articleSection: article.category,
       datePublished: article.date,
